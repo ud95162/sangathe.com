@@ -22,7 +22,11 @@ function scope(all: Article[], category: Category, subcategory?: Category) {
     .sort(byNewest);
 }
 
-const pageCountFor = (total: number) => Math.max(1, Math.ceil(Math.max(0, total - FEATURED_COUNT) / CATEGORY_PAGE_SIZE));
+/** Obituary lists are plain notices with small portraits, so they have no big featured block. */
+const featuredCountFor = (items: Article[]) => (items.some((a) => a.memorial) ? 0 : FEATURED_COUNT);
+
+const pageCountFor = (total: number, featuredCount: number) =>
+  Math.max(1, Math.ceil(Math.max(0, total - featuredCount) / CATEGORY_PAGE_SIZE));
 
 /**
  * Everything a category (or sub-category) listing page shows. Returns null when the category,
@@ -48,13 +52,14 @@ export async function getCategoryPage(
   const byId = new Map(all.map((a) => [a.id, a]));
 
   const items = scope(all, category, subcategory);
-  const pageCount = pageCountFor(items.length);
+  const featuredCount = featuredCountFor(items);
+  const pageCount = pageCountFor(items.length, featuredCount);
   if (!Number.isInteger(page) || page < 1 || page > pageCount) return null;
 
   const basePath = subcategory ? urls.subcategory(category.slug, subcategory.slug) : urls.category(category.slug);
   const story = (a: Article) => toStory(a, now, "subcategory");
-  const featuredItems = page === 1 ? items.slice(0, FEATURED_COUNT) : [];
-  const rest = items.slice(FEATURED_COUNT);
+  const featuredItems = page === 1 ? items.slice(0, featuredCount) : [];
+  const rest = items.slice(featuredCount);
   const listItems = rest.slice((page - 1) * CATEGORY_PAGE_SIZE, page * CATEGORY_PAGE_SIZE);
 
   const title = subcategory?.name ?? category.name;
@@ -105,7 +110,8 @@ export async function getCategoryPageParams(): Promise<{ category: string; subca
   for (const category of Object.values(categories)) {
     const scopes: (Category | undefined)[] = [undefined, ...subcategoriesOf(category)];
     for (const sub of scopes) {
-      const count = pageCountFor(scope(all, category, sub).length);
+      const inScope = scope(all, category, sub);
+      const count = pageCountFor(inScope.length, featuredCountFor(inScope));
       for (let page = 2; page <= count; page++) {
         out.push({ category: category.slug, subcategory: sub?.slug ?? null, page });
       }

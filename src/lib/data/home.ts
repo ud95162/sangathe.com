@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { buildMockContent, categories, tags } from "@/lib/mock/content";
-import { toGalleryItem, toLink, toStory, toVideo } from "@/lib/data/mappers";
+import { toGalleryItem, toGreeting, toLink, toStory, toVideo } from "@/lib/data/mappers";
 import { urls } from "@/lib/urls";
 import type { HomepageData } from "@/lib/types";
 
@@ -13,7 +13,7 @@ export async function getHomepage(): Promise<HomepageData> {
   cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
 
   const now = new Date();
-  const { articles, galleries, placements: p } = buildMockContent();
+  const { articles, galleries, placements: p, adverts } = buildMockContent();
   const byId = new Map(Object.values(articles).map((a) => [a.id, a]));
   const get = (id: string) => byId.get(id)!;
   const stories = (ids: string[]) => ids.map((id) => toStory(get(id), now));
@@ -47,5 +47,13 @@ export async function getHomepage(): Promise<HomepageData> {
     galleries: p.galleries.map((id) => toGalleryItem(Object.values(galleries).find((g) => g.id === id)!)),
     mostRead: ranked(p.mostRead),
     trending: ranked(p.trending),
+    sidebar: {
+      adverts: adverts
+        .filter((a) => a.active)
+        .sort((a, b) => a.order - b.order)
+        .map((a) => ({ id: a.id, href: a.url, image: a.image })),
+      greetings: p.greetings.map((id) => toGreeting(get(id))),
+      obituaries: stories(p.obituaries),
+    },
   };
 }

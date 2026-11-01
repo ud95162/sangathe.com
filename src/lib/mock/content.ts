@@ -1,4 +1,4 @@
-import type { Article, Author, Category, Gallery, HomePlacements, Tag } from "@/lib/domain";
+import type { Advert, Article, Author, Category, Gallery, HomePlacements, Tag } from "@/lib/domain";
 import type { Photo } from "@/lib/types";
 import { ta } from "@/lib/i18n/ta";
 import { daysAgoAt, hoursAgo, minutesAgo } from "@/lib/mock/time";
@@ -11,6 +11,21 @@ const photos = {
   beach: { src: "/images/photos/beach-cleanup.jpg", alt: "கடற்கரைச் சுத்திகரிப்புத் திட்டத்தில் பங்கேற்ற தன்னார்வலர்கள்" },
   technology: { src: "/images/photos/technology.jpg", alt: "தொழில்நுட்பம்" },
   townRain: { src: "/images/photos/town-rain.jpg", alt: "மழையில் நனையும் நகரம்" },
+} satisfies Record<string, Photo>;
+
+/** Fictional AI-generated portraits for the sample obituary notices (see public/images/obituaries/SOURCES.txt). */
+const obitPhotos = {
+  saraswathy: { src: "/images/obituaries/saraswathy-kandiah.png", alt: "அமரர் திருமதி சரஸ்வதி கந்தையா" },
+  nadarasa: { src: "/images/obituaries/nadarasa-sivalingam.png", alt: "அமரர் திரு. நடராசா சிவலிங்கம்" },
+  maheswary: { src: "/images/obituaries/maheswary-balasingam.png", alt: "அமரர் திருமதி மகேஸ்வரி பாலசிங்கம்" },
+  rasaiah: { src: "/images/obituaries/rasaiah-thangarasa.png", alt: "அமரர் திரு. இராசையா தங்கராசா" },
+} satisfies Record<string, Photo>;
+
+/** Sample advertisement creatives (see public/images/ads/SOURCES.txt). */
+const adPhotos = {
+  jewellery: { src: "/images/ads/jewellery-showcase.jpg", alt: "தங்க நகைகள் காட்சிப்படுத்தப்பட்ட நகைக்கடை" },
+  uniform: { src: "/images/ads/school-uniform.jpg", alt: "பாடசாலைச் சீருடை மற்றும் கழுத்துப்பட்டி" },
+  home: { src: "/images/ads/home-villa.jpg", alt: "பசுமையான தோட்டத்துடன் கூடிய அழகான வீடு" },
 } satisfies Record<string, Photo>;
 
 const cat = (slug: string, name: string, tone: Category["tone"], description?: string): Category => ({
@@ -33,6 +48,13 @@ export const categories = {
   culture: cat("culture", "கலாசாரம்", "sunset", "கலை, பண்பாடு மற்றும் திருவிழாச் செய்திகள்"),
   education: cat("education", "கல்வி", "leaf", "கல்வி மற்றும் பரீட்சைச் செய்திகள்"),
   digest: cat("digest", "செய்திச் சுருக்கம்", "sunset", "நாளின் முக்கியச் செய்திகள் ஒரே இடத்தில்"),
+  topNews: cat("top-news", "பிரதான செய்திகள்", "flame", "நாளின் முக்கியமான மற்றும் பிரதான செய்திகள்"),
+  local: cat("local", "உள்ளூர் செய்திகள்", "leaf", "உங்கள் ஊர் மற்றும் மாவட்டச் செய்திகள்"),
+  india: cat("india", "இந்திய செய்திகள்", "sunset", "இந்தியா மற்றும் தமிழ்நாட்டிலிருந்து செய்திகள்"),
+  articles: cat("articles", "கட்டுரை", "golden", "ஆழமான கட்டுரைகள், கருத்துகள் மற்றும் பகுப்பாய்வுகள்"),
+  advertisements: cat("advertisements", "விளம்பரம்", "sunset", "வணிக மற்றும் அறிவித்தல் விளம்பரங்கள்"),
+  greetings: cat("greetings", "வாழ்த்துக்கள்", "golden", "பிறந்தநாள், திருமணம் மற்றும் சிறப்பு நாள் வாழ்த்துக்கள்"),
+  obituaries: cat("obituaries", "மரண அறிவித்தல்", "charcoal", "மரண அறிவித்தல்கள் மற்றும் நினைவஞ்சலிகள்"),
 };
 
 const sub = (slug: string, name: string, parent: Category): Category => ({
@@ -206,6 +228,20 @@ export function buildMockContent() {
   add("trincoCleanup", article("trincomalee-volunteers-cleanup", "திருகோணமலை கடற்கரையில் தன்னார்வலர்கள் சுத்திகரிப்புப் பணி", categories.community, hoursAgo(12), { image: photos.beach, views: 9400 }));
   add("aiTamil", article("ai-in-tamil-new-opportunities", "தமிழில் செயற்கை நுண்ணறிவு: புதிய வாய்ப்புகள்", categories.technology, hoursAgo(13), { image: photos.technology, views: 7100 }));
 
+  // Homepage sidebar content (Advertisements, Greetings, Obituaries). Sample wording and fictional names.
+  add("ad1", article("sample-jewellery-showroom-opening", "புதிய நகைக்கடைக் கிளை யாழ்ப்பாணத்தில் திறப்பு", categories.advertisements, hoursAgo(2), { summary: "[நிறுவனப் பெயர்] – திறப்பு விழாச் சலுகைகள் இந்த வாரம் முழுவதும்.", image: adPhotos.jewellery }));
+  add("ad2", article("sample-school-uniform-discount", "பாடசாலைச் சீருடைகளுக்குச் சிறப்புத் தள்ளுபடி", categories.advertisements, hoursAgo(5), { summary: "[நிறுவனப் பெயர்] – ஆரம்ப வகுப்புகள் முதல் உயர்தரம் வரை.", image: adPhotos.uniform }));
+  add("ad3", article("sample-housing-loan-offer", "வீட்டுக் கடன் திட்டங்கள் – குறைந்த வட்டி விகிதத்தில்", categories.advertisements, hoursAgo(9), { summary: "[நிறுவனப் பெயர்] – விபரங்களுக்கு எங்களைத் தொடர்புகொள்ளுங்கள்.", image: adPhotos.home }));
+
+  add("greeting1", article("birthday-wishes-anusha", "பிறந்தநாள் வாழ்த்துக்கள் – செல்வி அனுஷா", categories.greetings, hoursAgo(3), { summary: "அன்புடன் பெற்றோர், சகோதரர் மற்றும் நண்பர்கள்.", greeting: { occasion: "birthday", recipient: "செல்வி அனுஷா" } }));
+  add("greeting2", article("wedding-wishes-suthan-nivetha", "திருமண வாழ்த்துக்கள் – சுதன் & நிவேதா", categories.greetings, hoursAgo(8), { summary: "புதுமணத் தம்பதிகளுக்கு உறவினர்கள் மற்றும் நண்பர்களின் வாழ்த்துகள்.", greeting: { occasion: "wedding", recipient: "சுதன் & நிவேதா" } }));
+  add("greeting3", article("birthday-wishes-ganesan", "பிறந்தநாள் வாழ்த்துக்கள் – திரு. கணேசன்", categories.greetings, hoursAgo(15), { summary: "நீடூழி வாழ்க என வாழ்த்தும் குடும்பத்தினர்.", greeting: { occasion: "birthday", recipient: "திரு. கணேசன்" } }));
+
+  add("obit1", article("obituary-saraswathy-kandiah", "அமரர் திருமதி சரஸ்வதி கந்தையா", categories.obituaries, hoursAgo(2), { summary: "யாழ்ப்பாணம் · இறுதிக்கிரியை நாளை பிற்பகல் 2 மணிக்கு.", image: obitPhotos.saraswathy, memorial: true }));
+  add("obit2", article("obituary-nadarasa-sivalingam", "அமரர் திரு. நடராசா சிவலிங்கம்", categories.obituaries, hoursAgo(6), { summary: "மட்டக்களப்பு · இறுதிக்கிரியை இன்று மாலை 4 மணிக்கு.", image: obitPhotos.nadarasa, memorial: true }));
+  add("obit3", article("obituary-maheswary-balasingam", "அமரர் திருமதி மகேஸ்வரி பாலசிங்கம்", categories.obituaries, hoursAgo(10), { summary: "கொழும்பு · இறுதிக்கிரியை நாளை காலை 10 மணிக்கு.", image: obitPhotos.maheswary, memorial: true }));
+  add("obit4", article("obituary-rasaiah-thangarasa", "அமரர் திரு. இராசையா தங்கராசா", categories.obituaries, hoursAgo(20), { summary: "திருகோணமலை · 31ஆம் நாள் நினைவஞ்சலி.", image: obitPhotos.rasaiah, memorial: true }));
+
   // Real public YouTube videos (third-party, for the client demo only). Titles are the originals;
   // durations come from YouTube. In the CMS the editor writes the headline and pastes the link.
   const video = (key: string, slug: string, title: string, category: Category, youtubeId: string, duration: string) =>
@@ -277,6 +313,8 @@ export function buildMockContent() {
     mostRead: ids("lead", "floodEast", "tea", "northCheckpoints", "trincoCleanup", "aiTamil"),
     trending: ids("northCheckpoints", "lead", "floodEast", "tea", "trincoCleanup", "aiTamil"),
     galleries: [galleries.nallur, galleries.vanni, galleries.library, galleries.trinco].map((g) => g.id),
+    greetings: ids("greeting1", "greeting2", "greeting3"),
+    obituaries: ids("obit1", "obit2", "obit3", "obit4"),
   };
 
   // Place existing Sri Lanka stories under their sub-category.
@@ -352,6 +390,30 @@ export function buildMockContent() {
     ["school-coding-programme", "பாடசாலைகளில் நிரலாக்கப் பயிற்சித் திட்டம்"],
     ["cyber-safety-tips", "இணையப் பாதுகாப்புக்கான எளிய வழிமுறைகள்"],
   ]);
+  filler(categories.topNews, undefined, [
+    ["new-economic-plan-announced", "அரசாங்கத்தின் புதிய பொருளாதாரத் திட்டம் இன்று அறிவிப்பு"],
+    ["new-road-traffic-rules", "நாடு முழுவதும் முக்கிய வீதிகளில் புதிய போக்குவரத்து விதிகள்"],
+    ["electricity-tariff-decision", "மின்சாரக் கட்டணத் திருத்தம் குறித்து ஆணைக்குழுவின் முடிவு"],
+    ["school-term-holiday-dates", "பாடசாலைத் தவணை விடுமுறைத் திகதிகள் அறிவிப்பு"],
+  ]);
+  filler(categories.local, undefined, [
+    ["jaffna-municipal-waste-plan", "யாழ். நகரசபையின் புதிய குப்பை முகாமைத்துவத் திட்டம்"],
+    ["vavuniya-agri-expo", "வவுனியாவில் விவசாயக் கண்காட்சி ஆரம்பம்"],
+    ["batticaloa-free-medical-camp", "மட்டக்களப்பில் இலவச மருத்துவ முகாம்"],
+    ["nuwara-eliya-tourist-facilities", "நுவரெலியாவில் சுற்றுலாப் பயணிகளுக்கான புதிய வசதிகள்"],
+  ]);
+  filler(categories.india, undefined, [
+    ["india-new-space-mission", "இந்தியாவில் புதிய விண்வெளித் திட்டம் அறிவிப்பு"],
+    ["tamil-nadu-monsoon-precautions", "தமிழ்நாட்டில் பருவமழை முன்னெச்சரிக்கை நடவடிக்கைகள்"],
+    ["indian-rupee-value-change", "இந்திய ரூபாயின் மதிப்பில் மாற்றம்"],
+    ["india-sri-lanka-trade-talks", "இந்திய–இலங்கை வர்த்தக உறவுகள் குறித்துப் பேச்சுவார்த்தை"],
+  ]);
+  filler(categories.articles, undefined, [
+    ["climate-change-and-agriculture", "பருவநிலை மாற்றமும் நமது விவசாயமும்"],
+    ["student-mental-health-parents", "மாணவர்களின் மனநலம்: பெற்றோரின் பங்கு"],
+    ["tamil-language-and-technology", "தமிழ் மொழியும் தொழில்நுட்பமும்: அடுத்த பத்தாண்டுகள்"],
+    ["diaspora-and-homeland-economy", "புலம்பெயர் தமிழர்களும் தாயகப் பொருளாதாரமும்"],
+  ]);
 
   // Spread authors and tags over the sample stories so author and tag pages have something to list.
   const dedupe = (a: Article, ...extra: Tag[]) => {
@@ -383,5 +445,12 @@ export function buildMockContent() {
     ];
   }
 
-  return { articles, galleries, placements };
+  // Sidebar banners (sample creatives with placeholder wording, links go to a dummy address).
+  const adverts: Advert[] = [
+    { id: "banner-jewellery", image: { src: "/images/ads/banner-jewellery.jpg", alt: "புதிய நகைக்கடை திறப்பு விழா: திறப்பு விழாச் சலுகைகள் இந்த வாரம் முழுவதும்" }, url: "https://example.com/", active: true, order: 1 },
+    { id: "banner-uniform", image: { src: "/images/ads/banner-uniform.jpg", alt: "பாடசாலைச் சீருடைகளுக்கு 25% வரை தள்ளுபடி" }, url: "https://example.com/", active: true, order: 2 },
+    { id: "banner-home-loan", image: { src: "/images/ads/banner-home-loan.jpg", alt: "வீட்டுக் கடன்: குறைந்த வட்டி விகிதத்தில், இன்றே விண்ணப்பியுங்கள்" }, url: "https://example.com/", active: true, order: 3 },
+  ];
+
+  return { articles, galleries, placements, adverts };
 }

@@ -1,4 +1,4 @@
-import type { Photo, Tone } from "@/lib/types";
+import type { GreetingOccasion, Photo, Tone } from "@/lib/types";
 
 /**
  * Domain records. These mirror the future database tables, so the mock data layer
@@ -56,6 +56,10 @@ export interface Article {
   publishedAt: Date;
   updatedAt?: Date;
   views: number;
+  /** Obituary notice: `image` is the memorial portrait and the page uses the memorial layout. */
+  memorial?: boolean;
+  /** Present for greetings: the occasion, who it is for, and an optional square portrait. */
+  greeting?: { occasion: GreetingOccasion; recipient: string; portrait?: Photo };
   /** Present for video articles. The CMS stores the pasted YouTube link as its video id. */
   video?: { youtubeId: string; duration: string };
 }
@@ -92,4 +96,21 @@ export interface HomePlacements {
   mostRead: string[];
   trending: string[];
   galleries: string[];
+  /** Homepage sidebar blocks (Greetings, Obituaries). */
+  greetings: string[];
+  obituaries: string[];
+}
+
+/**
+ * A sidebar banner. Image only: the advertiser supplies the finished creative (any wording is
+ * part of the picture), so the box is always the same size and the layout never shifts.
+ */
+export interface Advert {
+  id: string;
+  /** Fixed 6:5 creative (300x250). The CMS will reject other proportions. */
+  image: Photo;
+  /** Where the banner goes when clicked. */
+  url: string;
+  active: boolean;
+  order: number;
 }

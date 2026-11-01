@@ -73,6 +73,7 @@ export async function getArticlePage(categorySlug: string, slug: string): Promis
     publishedISO: article.publishedAt.toISOString(),
     modifiedISO: (updatedAt ?? article.publishedAt).toISOString(),
     readMinutes: readMinutes(article.body ?? []),
+    memorial: article.memorial,
     image: article.image,
     imageCaption: article.imageCaption,
     imageCredit: article.imageCredit,

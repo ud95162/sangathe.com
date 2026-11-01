@@ -6,14 +6,16 @@ export function SectionTitle({
   children,
   tone = "flame",
   gap = "mr-3.5",
+  compact = false,
 }: {
   children: React.ReactNode;
   tone?: Tone;
   gap?: string;
+  compact?: boolean;
 }) {
   return (
-    <h2 className="font-serif text-2xl font-bold">
-      <Petal className={`size-3 align-middle ${gap} ${toneClasses[tone].bg}`} />
+    <h2 className={`font-serif font-bold ${compact ? "text-xl" : "text-2xl"}`}>
+      <Petal className={`size-3 align-middle ${compact ? "mr-2.5" : gap} ${toneClasses[tone].bg}`} />
       {children}
     </h2>
   );
@@ -25,11 +27,14 @@ export function SectionHeading({
   tone = "flame",
   action,
   alignBaseline = false,
+  compact = false,
 }: {
   title: string;
   tone?: Tone;
   action?: React.ReactNode;
   alignBaseline?: boolean;
+  /** Smaller title for narrow sidebar columns. */
+  compact?: boolean;
 }) {
   return (
     <div
@@ -37,7 +42,7 @@ export function SectionHeading({
         alignBaseline ? "items-baseline" : "items-center"
       }`}
     >
-      <SectionTitle tone={tone}>{title}</SectionTitle>
+      <SectionTitle tone={tone} compact={compact}>{title}</SectionTitle>
       {action}
     </div>
   );

@@ -19,6 +19,8 @@ export interface Story {
   author?: string;
   authorHref?: string;
   reads?: string;
+  /** Obituary notice: `image` is a portrait, so lists show it as a small framed photo. */
+  memorial?: boolean;
 }
 
 export interface VideoItem {
@@ -53,6 +55,12 @@ export interface NavItem {
   slug: string;
   name: string;
   href: string;
+  /** Listed in the slide-out menu only, not in the top category bar. */
+  menuOnly?: boolean;
+  /** Sits under the "மேலும்" tab at the end of the category bar instead of in the bar itself. */
+  more?: boolean;
+  /** In the slide-out menu, sits under its own "மேலும்" group instead of in the main list. */
+  drawerMore?: boolean;
 }
 
 export interface LinkItem {
@@ -80,6 +88,27 @@ export interface HomepageData {
   galleries: GalleryItem[];
   mostRead: RankedStories;
   trending: RankedStories;
+  /** Homepage-only sidebar blocks. */
+  sidebar: { adverts: AdBanner[]; greetings: GreetingItem[]; obituaries: Story[] };
+}
+
+export type GreetingOccasion = "birthday" | "wedding" | "festival";
+
+/** A homepage greeting card: who it is for, the occasion, and an optional square portrait. */
+export interface GreetingItem {
+  id: string;
+  href: string;
+  occasion: GreetingOccasion;
+  recipient: string;
+  message?: string;
+  portrait?: Photo;
+}
+
+/** A sidebar banner as the page renders it: picture and link, nothing else. */
+export interface AdBanner {
+  id: string;
+  href: string;
+  image: Photo;
 }
 
 export type ArticleBodyBlock =
@@ -92,6 +121,8 @@ export type ArticleBodyBlock =
 
 export interface ArticlePageData {
   id: string;
+  /** True for obituary notices: portrait header instead of a news hero photo. */
+  memorial?: boolean;
   title: string;
   summary?: string;
   categorySlug: string;

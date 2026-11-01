@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArticleBody } from "@/components/article/ArticleBody";
 import { ArticleTags, AuthorBox } from "@/components/article/ArticleFooter";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
+import { MemorialHeader } from "@/components/article/MemorialHeader";
 import { NewsSidebar } from "@/components/layout/NewsSidebar";
 import { RelatedStories } from "@/components/article/RelatedStories";
 import { BreakingTicker } from "@/components/layout/BreakingTicker";
@@ -22,9 +23,9 @@ export function ArticleView({ article }: { article: ArticlePageData }) {
       <main>
         <Container className="grid gap-12 pb-14 pt-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <article className="min-w-0 max-w-[820px]">
-            <ArticleHeader article={article} />
+            {article.memorial ? <MemorialHeader article={article} /> : <ArticleHeader article={article} />}
 
-            {article.image && (
+            {!article.memorial && article.image && (
               <figure className="mt-7">
                 <div className="relative aspect-video overflow-hidden bg-line">
                   <Image

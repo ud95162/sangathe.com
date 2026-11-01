@@ -3,7 +3,7 @@ import { formatCount } from "@/lib/format";
 import { formatPublishedTime } from "@/lib/i18n/time";
 import { urls } from "@/lib/urls";
 import { youTubeThumbnail } from "@/lib/youtube";
-import type { GalleryItem, LinkItem, Story, VideoItem } from "@/lib/types";
+import type { GalleryItem, GreetingItem, LinkItem, Story, VideoItem } from "@/lib/types";
 
 export const articleHref = (a: Article) => urls.article(a.category.slug, a.slug);
 
@@ -22,6 +22,18 @@ export function toStory(a: Article, now: Date, kicker: "default" | "subcategory"
     author: a.author?.name,
     authorHref: a.author && urls.author(a.author.slug),
     reads: formatCount(a.views),
+    memorial: a.memorial,
+  };
+}
+
+export function toGreeting(a: Article): GreetingItem {
+  return {
+    id: a.id,
+    href: articleHref(a),
+    occasion: a.greeting?.occasion ?? "birthday",
+    recipient: a.greeting?.recipient ?? a.title,
+    message: a.summary,
+    portrait: a.greeting?.portrait,
   };
 }
 

@@ -30,14 +30,16 @@ export function StoryList({
       ) : (
         <ol className="mt-2">
           {stories.map((s) => (
-            <li key={s.id} className="flex flex-col gap-5 border-b border-line py-[22px] sm:flex-row sm:items-start">
+            <li key={s.id} className={`flex gap-5 border-b border-line py-[22px] ${s.memorial ? "items-start" : "flex-col sm:flex-row sm:items-start"}`}>
               <Link
                 href={s.href}
                 tabIndex={-1}
                 aria-hidden="true"
-                className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-line sm:w-60"
+                className={`relative block shrink-0 overflow-hidden bg-line ${
+                  s.memorial ? "aspect-[3/4] w-[96px] border border-ink" : "aspect-[16/10] w-full sm:w-60"
+                }`}
               >
-                <Thumb photo={s.image} sizes="(min-width: 640px) 240px, 100vw" />
+                <Thumb photo={s.image} sizes={s.memorial ? "96px" : "(min-width: 640px) 240px, 100vw"} />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <span className={`text-xs font-bold tracking-[1px] ${toneClasses[s.tone].text}`}>{s.category}</span>

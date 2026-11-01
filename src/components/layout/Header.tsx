@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FlameStripe } from "@/components/ui/FlameStripe";
 import { Container } from "@/components/ui/Container";
 import { HeaderControls } from "@/components/layout/HeaderControls";
+import { MoreNav } from "@/components/layout/MoreNav";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { formatMastheadDate } from "@/lib/i18n/date";
 import { ta } from "@/lib/i18n/ta";
@@ -47,17 +48,29 @@ export async function Header({ active = "home" }: { active?: string }) {
               className="hidden h-14 w-auto sm:h-16 md:h-[84px] dark:block"
             />
           </Link>
-          <span className="hidden items-center gap-1.5 justify-self-end md:flex">
-            {socialLinks.map((s) => (
-              <a
-                key={s.id}
-                href={s.href}
-                aria-label={s.label}
-                className="flex size-9 items-center justify-center"
-              >
-                <SocialIcon id={s.id} variant="dark" context="header" />
-              </a>
-            ))}
+          <span className="flex items-center gap-3 justify-self-end">
+            <span className="hidden items-center gap-1.5 md:flex">
+              {socialLinks.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  aria-label={s.label}
+                  className="flex size-9 items-center justify-center"
+                >
+                  <SocialIcon id={s.id} variant="dark" context="header" />
+                </a>
+              ))}
+            </span>
+            <Link
+              href={urls.login()}
+              className="flex min-h-10 items-center gap-2 rounded-[0_12px_0_12px] bg-flame px-4 text-sm font-bold text-white hover:bg-flame-text sm:px-5 sm:text-[15px]"
+            >
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="max-sm:hidden">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0116 0" />
+              </svg>
+              {ta.header.login}
+            </Link>
           </span>
         </Container>
       </div>
@@ -67,14 +80,14 @@ export async function Header({ active = "home" }: { active?: string }) {
           aria-label={ta.site.categoriesNav}
           className="flex gap-x-1 overflow-x-auto text-base font-semibold [&>:first-child]:ml-auto [&>:last-child]:mr-auto"
         >
-          {navItems.map((item) => {
+          {navItems.filter((item) => !item.menuOnly && !item.more).map((item) => {
             const isActive = item.slug === active;
             return (
               <Link
                 key={item.slug}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`whitespace-nowrap border-b-[3px] px-4 pb-2 pt-3.5 ${
+                className={`whitespace-nowrap border-b-[3px] px-3 pb-2 pt-3.5 ${
                   isActive ? "border-transparent text-flame-text" : "border-transparent"
                 }`}
               >
@@ -82,6 +95,7 @@ export async function Header({ active = "home" }: { active?: string }) {
               </Link>
             );
           })}
+          <MoreNav items={navItems.filter((item) => item.more)} active={active} />
         </nav>
         <FlameStripe />
       </Container>

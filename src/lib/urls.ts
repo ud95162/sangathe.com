@@ -16,4 +16,5 @@ export const urls = {
   video: (l?: Locale) => withLocale("/video", l),
   photos: (l?: Locale) => withLocale("/photos", l),
   latest: (l?: Locale) => withLocale("/latest", l),
+  login: (l?: Locale) => withLocale("/admin/login", l),
 };

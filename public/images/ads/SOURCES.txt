@@ -1,0 +1,9 @@
+Sample advertisement photos for the demo (free under the Unsplash License, no attribution required).
+Replace with the advertisers' own creatives from the CMS media library.
+
+jewellery-showcase.jpg  Zayed Ahmed Zadu   https://unsplash.com/photos/bwPPPYWqrLs
+school-uniform.jpg      Robin Worrall      https://images.unsplash.com/photo-1566827886031-7d0f288f76ed
+home-villa.jpg          The Anam           https://images.unsplash.com/photo-1596178067639-5c6e68aea6dc
+
+banner-*.jpg are sample 300x250 (6:5) sidebar banners built from the photos above with placeholder Tamil text.
+Real banners are supplied finished by advertisers: image only, any text is part of the picture.

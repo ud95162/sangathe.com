@@ -53,6 +53,37 @@ export function HeaderControls({ items, today, active }: { items: NavItem[]; tod
 
   const close = () => setPanel(null);
 
+  const main = items.filter((i) => !i.drawerMore);
+  const extra = items.filter((i) => i.drawerMore);
+  const extraActive = extra.some((i) => i.slug === active);
+  const [moreOpen, setMoreOpen] = useState(extraActive);
+
+  const renderItem = (item: NavItem, i: number) => {
+    const isActive = item.slug === active;
+    return (
+      <Link
+        key={item.slug}
+        href={item.href}
+        onClick={close}
+        aria-current={isActive ? "page" : undefined}
+        style={{ animationDelay: `${80 + i * 30}ms` }}
+        className={`group flex min-h-[44px] shrink-0 animate-fade-up items-center gap-3 border-b border-line/70 px-2 font-serif text-[18px] font-bold transition-colors hover:bg-wash ${
+          isActive ? "text-flame-text" : ""
+        }`}
+      >
+        <Petal
+          className={`size-2.5 transition-opacity ${
+            isActive ? "bg-flame opacity-100" : "bg-sunset opacity-0 group-hover:opacity-100"
+          }`}
+        />
+        <span className="flex-1 transition-transform group-hover:translate-x-0.5">{item.name}</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </Link>
+    );
+  };
+
   return (
     <>
       <button
@@ -123,32 +154,30 @@ export function HeaderControls({ items, today, active }: { items: NavItem[]; tod
           <div className="relative flex h-full w-[min(360px,90vw)] animate-drawer-in flex-col overflow-y-auto bg-page text-ink shadow-[8px_0_32px_rgba(31,41,55,0.25)]">
             <FlameStripe className="h-1 shrink-0" />
 
-            <nav aria-label={ta.site.categoriesNav} className="flex min-h-0 flex-1 flex-col px-3 py-2">
-              {items.map((item, i) => {
-                const isActive = item.slug === active;
-                return (
-                  <Link
-                    key={item.slug}
-                    href={item.href}
-                    onClick={close}
-                    aria-current={isActive ? "page" : undefined}
-                    style={{ animationDelay: `${80 + i * 30}ms` }}
-                    className={`group flex min-h-[38px] max-h-14 flex-1 animate-fade-up items-center gap-3 border-b border-line/70 px-2 font-serif text-[18px] font-bold transition-colors hover:bg-wash ${
-                      isActive ? "text-flame-text" : ""
-                    }`}
+            <nav aria-label={ta.site.categoriesNav} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-2">
+              {main.map((item, i) => renderItem(item, i))}
+              {extra.length > 0 && (
+                <>
+                  <button
+                    type="button"
+                    aria-expanded={moreOpen}
+                    aria-controls="site-menu-more"
+                    onClick={() => setMoreOpen((v) => !v)}
+                    className="group flex min-h-[44px] shrink-0 cursor-pointer items-center gap-3 border-b border-line/70 px-2 font-serif text-[18px] font-bold hover:bg-wash"
                   >
-                    <Petal
-                      className={`size-2.5 transition-opacity ${
-                        isActive ? "bg-flame opacity-100" : "bg-sunset opacity-0 group-hover:opacity-100"
-                      }`}
-                    />
-                    <span className="flex-1 transition-transform group-hover:translate-x-0.5">{item.name}</span>
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-faint transition-transform group-hover:translate-x-0.5 group-hover:text-ink">
-                      <path d="M9 6l6 6-6 6" />
+                    <Petal className={`size-2.5 ${extraActive ? "bg-flame opacity-100" : "bg-sunset opacity-0"}`} />
+                    <span className={`flex-1 text-left ${extraActive ? "text-flame-text" : ""}`}>{ta.site.more}</span>
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`text-faint transition-transform ${moreOpen ? "rotate-180" : ""}`}>
+                      <path d="M6 9l6 6 6-6" />
                     </svg>
-                  </Link>
-                );
-              })}
+                  </button>
+                  {moreOpen && (
+                    <div id="site-menu-more" className="flex flex-col pl-4">
+                      {extra.map((item, i) => renderItem(item, i))}
+                    </div>
+                  )}
+                </>
+              )}
             </nav>
 
             <div className="shrink-0 border-t border-line px-5">

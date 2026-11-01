@@ -11,9 +11,17 @@ import type { Story } from "@/lib/types";
 import { urls } from "@/lib/urls";
 import { Byline } from "@/components/ui/Byline";
 
-function LeadStory({ story, related }: { story: Story; related: { id: string; href: string; title: string }[] }) {
+function LeadStory({
+  story,
+  related,
+  className = "md:col-span-2 lg:col-span-1 lg:pr-7",
+}: {
+  story: Story;
+  related: { id: string; href: string; title: string }[];
+  className?: string;
+}) {
   return (
-    <article className="flex min-w-0 flex-col gap-3.5 md:col-span-2 lg:col-span-1 lg:pr-7">
+    <article className={`flex min-w-0 flex-col gap-3.5 ${className}`}>
       <Link href={story.href} className="relative block aspect-[16/10] overflow-hidden bg-line">
         <Thumb photo={story.image} sizes="(min-width: 1320px) 640px, (min-width: 1024px) 50vw, 100vw" priority />
       </Link>
@@ -40,9 +48,15 @@ function LeadStory({ story, related }: { story: Story; related: { id: string; hr
   );
 }
 
-function MiddleStories({ stories }: { stories: Story[] }) {
+function MiddleStories({
+  stories,
+  className = "md:col-span-1 lg:border-l lg:border-line lg:px-7",
+}: {
+  stories: Story[];
+  className?: string;
+}) {
   return (
-    <div className="flex min-w-0 flex-col gap-[22px] md:col-span-1 lg:border-l lg:border-line lg:px-7">
+    <div className={`flex min-w-0 flex-col gap-[22px] ${className}`}>
       {stories.map((s, i) => (
         <article
           key={s.id}
@@ -63,12 +77,15 @@ function MiddleStories({ stories }: { stories: Story[] }) {
   );
 }
 
-function LatestNews({ items }: { items: Story[] }) {
+function LatestNews({
+  items,
+  className = "md:col-span-1 lg:border-l lg:border-line lg:pl-7",
+}: {
+  items: Story[];
+  className?: string;
+}) {
   return (
-    <aside
-      aria-label={ta.topStories.latest}
-      className="min-w-0 md:col-span-1 lg:border-l lg:border-line lg:pl-7"
-    >
+    <aside aria-label={ta.topStories.latest} className={`min-w-0 ${className}`}>
       <LatestNewsList items={items} />
       <Link
         href={urls.latest()}
@@ -80,17 +97,25 @@ function LatestNews({ items }: { items: Story[] }) {
   );
 }
 
-export function TopStories({
-  lead,
-  related,
-  middle,
-  latest,
-}: {
+type TopStoriesProps = {
   lead: Story;
   related: { id: string; href: string; title: string }[];
   middle: Story[];
   latest: Story[];
-}) {
+};
+
+/** Centre column of the homepage when the sidebars are shown: lead story, then the other two lists side by side. */
+export function TopStoriesCentre({ lead, related, middle, latest }: TopStoriesProps) {
+  return (
+    <section className="grid min-w-0 grid-cols-1 gap-y-8 md:grid-cols-2">
+      <LeadStory story={lead} related={related} className="md:col-span-2" />
+      <MiddleStories stories={middle} className="md:pr-6" />
+      <LatestNews items={latest} className="md:border-l md:border-line md:pl-6" />
+    </section>
+  );
+}
+
+export function TopStories({ lead, related, middle, latest }: TopStoriesProps) {
   return (
     <Container as="section" className="grid grid-cols-1 gap-y-8 pb-10 pt-7 md:grid-cols-2 lg:grid-cols-[6fr_3fr_3fr]">
       <LeadStory story={lead} related={related} />
