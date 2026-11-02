@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import type { Article, ArticleBlock } from "@/lib/domain";
 import { articleHref, toLink, toStory } from "@/lib/data/mappers";
-import { formatClock, formatDateTime, isSameColomboDay } from "@/lib/i18n/time";
+import { formatClock, formatDate, formatDateTime, isSameColomboDay } from "@/lib/i18n/time";
 import { ta } from "@/lib/i18n/ta";
 import { buildMockContent } from "@/lib/mock/content";
 import type { ArticleBodyBlock, ArticlePageData } from "@/lib/types";
@@ -68,7 +68,7 @@ export async function getArticlePage(categorySlug: string, slug: string): Promis
       bio: article.author.bio,
       avatar: article.author.avatar,
     },
-    publishedLabel: formatDateTime(article.publishedAt),
+    publishedLabel: article.memorial ? formatDate(article.publishedAt) : formatDateTime(article.publishedAt),
     updatedLabel: updatedAt && (isSameColomboDay(updatedAt, article.publishedAt) ? formatClock(updatedAt) : formatDateTime(updatedAt)),
     publishedISO: article.publishedAt.toISOString(),
     modifiedISO: (updatedAt ?? article.publishedAt).toISOString(),

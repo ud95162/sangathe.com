@@ -22,6 +22,12 @@ export function formatPublishedTime(date: Date, now: Date = new Date()): string 
   return `${local.getUTCDate()} ${months[local.getUTCMonth()]} ${local.getUTCFullYear()}`;
 }
 
+/** "26 ஒக்டோபர் 2026" in Sri Lanka time. */
+export function formatDate(date: Date): string {
+  const local = new Date(date.getTime() + COLOMBO_OFFSET_MS);
+  return `${local.getUTCDate()} ${months[local.getUTCMonth()]} ${local.getUTCFullYear()}`;
+}
+
 /** "26 ஒக்டோபர் 2026, 10:17" in Sri Lanka time. */
 export function formatDateTime(date: Date): string {
   const local = new Date(date.getTime() + COLOMBO_OFFSET_MS);

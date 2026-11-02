@@ -1,6 +1,6 @@
 import type { Article, Gallery } from "@/lib/domain";
 import { formatCount } from "@/lib/format";
-import { formatPublishedTime } from "@/lib/i18n/time";
+import { formatDate, formatPublishedTime } from "@/lib/i18n/time";
 import { urls } from "@/lib/urls";
 import { youTubeThumbnail } from "@/lib/youtube";
 import type { GalleryItem, GreetingItem, LinkItem, Story, VideoItem } from "@/lib/types";
@@ -18,7 +18,8 @@ export function toStory(a: Article, now: Date, kicker: "default" | "subcategory"
     category: kicker === "subcategory" ? (a.subcategory?.name ?? a.category.name) : (a.kicker ?? a.category.name),
     tone: a.category.tone,
     image: a.image ?? (a.video ? youTubeThumbnail(a.video.youtubeId) : undefined),
-    timeLabel: formatPublishedTime(a.publishedAt, now),
+    // Obituary notices are records, not breaking news: always the plain date, never "2 hours ago".
+    timeLabel: a.memorial ? formatDate(a.publishedAt) : formatPublishedTime(a.publishedAt, now),
     author: a.author?.name,
     authorHref: a.author && urls.author(a.author.slug),
     reads: formatCount(a.views),
