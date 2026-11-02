@@ -4,7 +4,7 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sangathe.com
 export const indexingEnabled = process.env.SITE_INDEXING === "on";
 
 /** Facebook page shown in the homepage widget. Demo page until the client supplies theirs. */
-export const facebookPage = { url: "https://www.facebook.com/codexiumlk", name: "Codexium" };
+export const facebookPage = { url: "https://www.facebook.com/virakesari", name: "Virakesari" };
 
 export type SocialId = "facebook" | "x" | "youtube" | "whatsapp" | "telegram";
 
