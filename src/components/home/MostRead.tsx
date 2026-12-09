@@ -67,7 +67,7 @@ function RankedRow({ story, rank }: { story: Story; rank: number }) {
         </span>
       </span>
       <span aria-hidden="true" className="relative h-[68px] w-24 shrink-0 overflow-hidden bg-line">
-        <Thumb photo={story.image} sizes="96px" />
+        <Thumb photo={story.image} box={[96, 68]} />
       </span>
     </li>
   );

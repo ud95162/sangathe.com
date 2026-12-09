@@ -5,11 +5,10 @@ import { useActionState } from "react";
 import { subscribe, type SubscribeState } from "@/app/actions/newsletter";
 import { FlameStripe } from "@/components/ui/FlameStripe";
 import { ta } from "@/lib/i18n/ta";
-import { socialLinks } from "@/lib/site";
+import { whatsappChannel } from "@/lib/site";
 
 export function SubscribePanel() {
   const [state, formAction, pending] = useActionState<SubscribeState, FormData>(subscribe, { status: "idle" });
-  const whatsapp = socialLinks.find((s) => s.id === "whatsapp");
   return (
     <aside className="flex min-w-0 flex-col justify-center gap-4 bg-charcoal bg-[radial-gradient(120%_90%_at_100%_0%,rgb(249_115_22/0.42)_0%,rgb(225_29_46/0.22)_38%,rgb(31_41_55/0)_70%)] px-6 py-10 text-white sm:px-8">
       <FlameStripe className="h-1 w-24" />
@@ -43,16 +42,18 @@ export function SubscribePanel() {
           {state.status === "failed" && <span className="text-golden">{ta.subscribe.failed}</span>}
         </p>
       </form>
-      <div className="mt-3 flex flex-col gap-3 border-t border-white/14 pt-6">
-        <span className="text-[13px] text-fog">{ta.subscribe.or}</span>
-        <a
-          href={whatsapp?.href ?? "#"}
-          className="flex min-h-12 items-center justify-center gap-2.5 border border-leaf bg-leaf/14 text-[15px] font-bold text-white hover:text-white"
-        >
-          <Image src="/icons/white/whatsapp.png" alt="" width={20} height={20} className="block size-5" />
-          {ta.subscribe.whatsapp}
-        </a>
-      </div>
+      {whatsappChannel && (
+        <div className="mt-3 flex flex-col gap-3 border-t border-white/14 pt-6">
+          <span className="text-[13px] text-fog">{ta.subscribe.or}</span>
+          <a
+            href={whatsappChannel}
+            className="flex min-h-12 items-center justify-center gap-2.5 border border-leaf bg-leaf/14 text-[15px] font-bold text-white hover:text-white"
+          >
+            <Image src="/icons/white/whatsapp.png" alt="" width={20} height={20} className="block size-5" />
+            {ta.subscribe.whatsapp}
+          </a>
+        </div>
+      )}
     </aside>
   );
 }

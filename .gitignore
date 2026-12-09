@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# recorded article reads (until the database is connected)
+/data/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

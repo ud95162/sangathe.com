@@ -126,6 +126,11 @@ export interface ArticlePageData {
   title: string;
   summary?: string;
   categorySlug: string;
+  slug: string;
+  /** Read count when the page was built; the counter on the page fetches the live figure. */
+  views: number;
+  /** True for video articles (the share picture then comes from the video thumbnail). */
+  hasVideo: boolean;
   /** Site path, e.g. "/sri-lanka/some-slug" (no host). */
   path: string;
   breadcrumb: { name: string; href?: string }[];
@@ -286,10 +291,13 @@ export interface AboutContent {
   eyebrow: string;
   intro: string;
   sample: boolean;
-  stats: { label: string; value: string }[];
-  missionTitle: string;
-  missionQuote: string;
-  mission: string[];
+  overviewTitle: string;
+  overviewQuote: string;
+  overview: string[];
+  /** Mission and vision. */
+  goals: { title: string; eyebrow: string; text: string }[];
+  coverageTitle: string;
+  coverage: string[];
   valuesTitle: string;
   values: { title: string; text: string }[];
   processTitle: string;

@@ -31,6 +31,9 @@ export const metadata: Metadata = {
   title: ta.meta.title,
   description: ta.meta.description,
   metadataBase: new URL(siteUrl),
+  // Share previews for every page without its own; the picture is app/opengraph-image.jpg.
+  openGraph: { type: "website", siteName: ta.meta.siteName, locale: "ta_LK" },
+  twitter: { card: "summary_large_image" },
   robots: indexingEnabled ? undefined : { index: false, follow: false },
 };
 

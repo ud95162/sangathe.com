@@ -71,7 +71,7 @@ export function GreetingsPanel({ items }: { items: GreetingItem[] }) {
               <div className="flex items-center gap-3">
                 {g.portrait && (
                   <span className={`relative block shrink-0 overflow-hidden rounded-full border-2 border-golden ${featured ? "size-16" : "size-11"}`}>
-                    <Thumb photo={g.portrait} sizes="64px" />
+                    <Thumb photo={g.portrait} box={featured ? [64, 64] : [44, 44]} />
                   </span>
                 )}
                 <div className="min-w-0">
@@ -103,7 +103,7 @@ export function ObituariesPanel({ items }: { items: Story[] }) {
           <li key={s.id} className="flex items-start gap-3 border-b border-line py-3 first:pt-0">
             {s.image && (
               <Link href={s.href} tabIndex={-1} aria-hidden="true" className="relative h-[60px] w-[45px] shrink-0 overflow-hidden border border-ink bg-line">
-                <Thumb photo={s.image} sizes="45px" />
+                <Thumb photo={s.image} box={[45, 60]} />
               </Link>
             )}
             <div className="min-w-0">

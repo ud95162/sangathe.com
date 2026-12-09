@@ -54,6 +54,8 @@ export async function Header({ active = "home" }: { active?: string }) {
                 <a
                   key={s.id}
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={s.label}
                   className="flex size-9 items-center justify-center"
                 >
@@ -61,16 +63,6 @@ export async function Header({ active = "home" }: { active?: string }) {
                 </a>
               ))}
             </span>
-            <Link
-              href={urls.login()}
-              className="flex min-h-10 items-center gap-2 rounded-[0_12px_0_12px] bg-flame px-4 text-sm font-bold text-white hover:bg-flame-text sm:px-5 sm:text-[15px]"
-            >
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="max-sm:hidden">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21a8 8 0 0116 0" />
-              </svg>
-              {ta.header.login}
-            </Link>
           </span>
         </Container>
       </div>

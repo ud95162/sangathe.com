@@ -19,7 +19,6 @@ export const ta = {
     closeSearch: "தேடலை மூடு",
     advancedSearch: "விரிவான தேடல்",
     searchPlaceholder: "செய்திகளைத் தேடுங்கள்",
-    login: "உள்நுழை",
   },
   homeSidebar: {
     advertisements: "விளம்பரம்",
@@ -139,11 +138,8 @@ export const ta = {
     teamLink: "அனைத்துச் செய்தியாளர்களையும் காண்க",
   },
   contactPage: {
-    address: "முகவரி",
     email: "மின்னஞ்சல்",
     phone: "தொலைபேசி",
-    hours: "செயற்படும் நேரம்",
-    hoursValue: "[செயற்படும் நேரம்]",
     channels: [
       { id: "general", title: "பொது விசாரணைகள்", blurb: "கருத்துகள், பரிந்துரைகள் மற்றும் பொதுவான கேள்விகளுக்கு." },
       { id: "tips", title: "செய்தி உதவிக்குறிப்புகள்", blurb: "உங்கள் பகுதியில் நடக்கும் செய்தியை எங்களுடன் பகிருங்கள்." },
@@ -174,7 +170,7 @@ export const ta = {
     retry: "மீண்டும் முயற்சிக்க",
   },
   footer: {
-    tagline: "[ஒரு வரி அறிமுகம் / tagline]",
+    tagline: "செய்திகளின் சங்கமம்... சங்கதி!",
     backToTop: "மேலே செல்ல",
     categories: "பிரிவுகள்",
     about: "எங்களைப் பற்றி",
@@ -186,9 +182,6 @@ export const ta = {
     terms: "பயன்பாட்டு விதிமுறைகள்",
     corrections: "திருத்தக் கொள்கை",
     contactHeading: "தொடர்புக்கு",
-    address: "[அலுவலக முகவரி]",
-    email: "[மின்னஞ்சல் முகவரி]",
-    phone: "[தொலைபேசி இலக்கம்]",
     rights: "© 2026 Sangathe.com. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
     privacyShort: "தனியுரிமை",
     termsShort: "விதிமுறைகள்",

@@ -8,7 +8,7 @@ export function AuthorCard({ author }: { author: AuthorCardData }) {
     <article className="flex min-w-0 flex-col gap-4 bg-tint p-6">
       <div className="flex items-center gap-4">
         <span aria-hidden="true" className="relative size-[72px] shrink-0 overflow-hidden rounded-full bg-line">
-          {author.avatar && <Image src={author.avatar.src} alt="" fill sizes="72px" className="object-cover" />}
+          {author.avatar && <Image src={author.avatar.src} alt="" width={72} height={72} className="size-full object-cover" />}
         </span>
         <div className="flex min-w-0 flex-col gap-1">
           <span className="text-xs font-bold tracking-[1px] text-muted">{author.role ?? ta.pages.author}</span>

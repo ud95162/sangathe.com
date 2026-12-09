@@ -34,7 +34,7 @@ function CategoryBlock({ block }: { block: CategoryBlockData }) {
         {block.list.map((s) => (
           <li key={s.id} className="flex items-start gap-3.5 border-t border-line py-3.5">
             <span aria-hidden="true" className="relative h-[68px] w-[104px] shrink-0 overflow-hidden bg-line">
-              <Thumb photo={s.image} sizes="104px" />
+              <Thumb photo={s.image} box={[104, 68]} />
             </span>
             <Link href={s.href} className="font-serif text-[15px] font-bold leading-[1.6]">
               {s.title}

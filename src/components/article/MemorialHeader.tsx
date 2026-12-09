@@ -22,10 +22,10 @@ export function MemorialHeader({ article }: { article: ArticlePageData }) {
               <Image
                 src={article.image.src}
                 alt={article.image.alt}
-                fill
+                width={150}
+                height={200}
                 priority
-                sizes="150px"
-                className="object-cover"
+                className="size-full object-cover"
               />
             </div>
           </div>

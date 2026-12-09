@@ -191,6 +191,8 @@ export function HeaderControls({ items, today, active }: { items: NavItem[]; tod
                   <a
                     key={s.id}
                     href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={s.label}
                     className="flex size-9 items-center justify-center rounded-full border border-white/28 hover:border-white"
                   >

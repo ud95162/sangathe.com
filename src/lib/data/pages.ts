@@ -27,7 +27,6 @@ export async function getAboutPage(): Promise<AboutPageData> {
   const { authors, ticker } = await getAuthorsPage();
   return {
     ...aboutContent,
-    stats: aboutContent.stats.map((s) => (s.value ? s : { ...s, value: String(authors.length) })),
     team: authors.slice(0, 4),
     teamCount: authors.length,
     ticker,

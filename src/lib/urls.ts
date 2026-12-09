@@ -5,6 +5,8 @@ export const urls = {
   category: (slug: string, l?: Locale) => withLocale(`/${slug}`, l),
   subcategory: (slug: string, sub: string, l?: Locale) => withLocale(`/${slug}/${sub}`, l),
   article: (categorySlug: string, slug: string, l?: Locale) => withLocale(`/${categorySlug}/${slug}`, l),
+  /** 1200x630 share preview picture of an article. */
+  shareImage: (categorySlug: string, slug: string) => `/og/${categorySlug}/${slug}`,
   /** Page n of a listing; page 1 is the listing itself. */
   listingPage: (basePath: string, page: number) => (page <= 1 ? basePath : `${basePath}/page/${page}`),
   tag: (slug: string, l?: Locale) => withLocale(`/tag/${slug}`, l),
@@ -16,5 +18,4 @@ export const urls = {
   video: (l?: Locale) => withLocale("/video", l),
   photos: (l?: Locale) => withLocale("/photos", l),
   latest: (l?: Locale) => withLocale("/latest", l),
-  login: (l?: Locale) => withLocale("/admin/login", l),
 };

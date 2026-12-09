@@ -59,6 +59,8 @@ export async function getArticlePage(categorySlug: string, slug: string): Promis
     title: article.title,
     summary: article.summary,
     categorySlug: article.category.slug,
+    slug: article.slug,
+    views: article.views,
     path: articleHref(article),
     breadcrumb,
     author: article.author && {
@@ -75,6 +77,7 @@ export async function getArticlePage(categorySlug: string, slug: string): Promis
     readMinutes: readMinutes(article.body ?? []),
     memorial: article.memorial,
     image: article.image,
+    hasVideo: Boolean(article.video),
     imageCaption: article.imageCaption,
     imageCredit: article.imageCredit,
     body,

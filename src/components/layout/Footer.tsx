@@ -5,7 +5,7 @@ import { FlameStripe } from "@/components/ui/FlameStripe";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ta } from "@/lib/i18n/ta";
 import { getNavigation } from "@/lib/data/navigation";
-import { socialLinks } from "@/lib/site";
+import { contact, socialLinks } from "@/lib/site";
 import { urls } from "@/lib/urls";
 
 const headingClass = "text-xs font-semibold tracking-[2px] text-faint";
@@ -35,6 +35,8 @@ export async function Footer() {
               <a
                 key={s.id}
                 href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={s.label}
                 className="flex size-11 items-center justify-center rounded-full border border-white/28"
               >
@@ -79,9 +81,8 @@ export async function Footer() {
           </nav>
           <div className="flex flex-col gap-2.5">
             <h3 className={`mb-1 ${headingClass}`}>{ta.footer.contactHeading}</h3>
-            <span className="text-mist">{ta.footer.address}</span>
-            <span className="text-mist">{ta.footer.email}</span>
-            <span className="text-mist">{ta.footer.phone}</span>
+            <a href={`mailto:${contact.email}`} className={linkClass}>{contact.email}</a>
+            <a href={contact.phoneHref} className={linkClass}>{contact.phone}</a>
           </div>
         </div>
 

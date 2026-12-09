@@ -14,7 +14,7 @@ export function ListingHeader({ data }: { data: ListingPageData }) {
         {isAuthor && (
           <span aria-hidden="true" className="relative size-20 shrink-0 overflow-hidden rounded-full bg-line sm:size-24">
             {data.author?.avatar && (
-              <Image src={data.author.avatar.src} alt="" fill sizes="96px" className="object-cover" />
+              <Image src={data.author.avatar.src} alt="" width={96} height={96} className="size-full object-cover" />
             )}
           </span>
         )}

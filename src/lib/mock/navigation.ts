@@ -12,7 +12,7 @@ export const navItems: NavItem[] = [
   { slug: "sports", name: "விளையாட்டு", href: "/sports" },
   { slug: "cinema", name: "சினிமா", href: "/cinema", more: true, drawerMore: true },
   { slug: "technology", name: "தொழில்நுட்பம்", href: "/technology", more: true, drawerMore: true },
-  { slug: "articles", name: "கட்டுரை", href: "/articles" },
+  { slug: "articles", name: "கட்டுரைகள்", href: "/articles" },
   { slug: "video", name: "காணொளி", href: "/video", more: true },
   { slug: "photos", name: "படங்கள்", href: "/photos", more: true },
   { slug: "advertisements", name: "விளம்பரம்", href: "/advertisements", menuOnly: true, drawerMore: true },

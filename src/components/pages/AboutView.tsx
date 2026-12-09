@@ -14,23 +14,57 @@ import { toneClasses, toneCycle } from "@/lib/tone";
 import type { AboutPageData } from "@/lib/types";
 import { urls } from "@/lib/urls";
 
-function Mission({ data }: { data: AboutPageData }) {
+function Overview({ data }: { data: AboutPageData }) {
   return (
-    <section aria-labelledby="mission" className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <section aria-labelledby="overview" className="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-5">
-        <h2 id="mission" className="mb-6 text-xs font-bold tracking-[2px] text-muted">
-          {data.missionTitle}
+        <h2 id="overview" className="mb-6 text-xs font-bold tracking-[2px] text-muted">
+          {data.overviewTitle}
         </h2>
         <blockquote className="relative pl-8">
           <Petal className="absolute left-0 top-4 size-4 bg-flame" />
-          <p className="font-serif text-[30px] font-bold leading-[1.5] sm:text-[38px]">“{data.missionQuote}”</p>
+          <p className="font-serif text-[30px] font-bold leading-[1.5] sm:text-[38px]">“{data.overviewQuote}”</p>
         </blockquote>
       </div>
       <div className="flex flex-col gap-5 text-[18px] leading-[1.95] text-ink-2 lg:col-span-7">
-        {data.mission.map((p) => (
+        {data.overview.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
+    </section>
+  );
+}
+
+function Goals({ data }: { data: AboutPageData }) {
+  return (
+    <ul className="grid gap-6 md:grid-cols-2">
+      {data.goals.map((g) => (
+        <li key={g.title} className="flex flex-col gap-3 rounded-[0_22px_0_22px] bg-tint p-7 sm:p-9">
+          <span className="text-xs font-bold tracking-[2px] text-flame-text">{g.eyebrow}</span>
+          <h2 className="font-serif text-2xl font-bold leading-[1.45]">{g.title}</h2>
+          <p className="text-[17px] leading-[1.9] text-ink-2">{g.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Coverage({ data }: { data: AboutPageData }) {
+  return (
+    <section aria-labelledby="coverage">
+      <div className="mb-6 border-t-[3px] border-ink pt-3">
+        <div id="coverage">
+          <SectionTitle tone="flame">{data.coverageTitle}</SectionTitle>
+        </div>
+      </div>
+      <ul className="grid gap-x-8 sm:grid-cols-2">
+        {data.coverage.map((item) => (
+          <li key={item} className="flex items-start gap-3 border-b border-line py-3.5 text-[17px] leading-[1.8]">
+            <Petal className="mt-2.5 size-2.5 shrink-0 bg-sunset" />
+            {item}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -115,7 +149,7 @@ function Team({ data }: { data: AboutPageData }) {
               className="group flex h-full flex-col items-center gap-4 bg-tint px-6 pb-7 pt-8 text-center transition-shadow hover:shadow-[0_12px_32px_rgba(31,41,55,0.14)]"
             >
               <span aria-hidden="true" className="relative size-28 overflow-hidden rounded-full bg-line ring-4 ring-page">
-                {a.avatar && <Image src={a.avatar.src} alt="" fill sizes="112px" className="object-cover" />}
+                {a.avatar && <Image src={a.avatar.src} alt="" width={112} height={112} className="size-full object-cover" />}
               </span>
               <span className="flex flex-col gap-1">
                 <span className="break-words font-serif text-lg font-bold leading-[1.4] group-hover:text-flame-text">{a.name}</span>
@@ -148,9 +182,11 @@ export function AboutView({ data }: { data: AboutPageData }) {
 
       <main className="mt-6">
         {data.sample && <SampleNotice />}
-        <PageHero title={data.title} eyebrow={data.eyebrow} intro={data.intro} stats={data.stats} />
+        <PageHero title={data.title} eyebrow={data.eyebrow} intro={data.intro} />
         <Container className="flex flex-col gap-20 py-16 sm:py-20">
-          <Mission data={data} />
+          <Overview data={data} />
+          <Goals data={data} />
+          <Coverage data={data} />
           <Values data={data} />
         </Container>
         <Process data={data} />

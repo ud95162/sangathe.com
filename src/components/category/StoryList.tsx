@@ -39,7 +39,11 @@ export function StoryList({
                   s.memorial ? "aspect-[3/4] w-[96px] border border-ink" : "aspect-[16/10] w-full sm:w-60"
                 }`}
               >
-                <Thumb photo={s.image} sizes={s.memorial ? "96px" : "(min-width: 640px) 240px, 100vw"} />
+                {s.memorial ? (
+                  <Thumb photo={s.image} box={[96, 128]} />
+                ) : (
+                  <Thumb photo={s.image} sizes="(min-width: 640px) 240px, 100vw" />
+                )}
               </Link>
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <span className={`text-xs font-bold tracking-[1px] ${toneClasses[s.tone].text}`}>{s.category}</span>

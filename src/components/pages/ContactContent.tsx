@@ -1,7 +1,7 @@
 import { FlameStripe } from "@/components/ui/FlameStripe";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ta } from "@/lib/i18n/ta";
-import { socialLinks } from "@/lib/site";
+import { contact, socialLinks } from "@/lib/site";
 
 const iconProps = {
   width: 24,
@@ -50,7 +50,9 @@ export function ContactContent() {
             </span>
             <h2 className="font-serif text-xl font-bold leading-[1.4]">{c.title}</h2>
             <p className="text-[15px] leading-[1.8] text-ink-2">{c.blurb}</p>
-            <p className="mt-auto border-t border-line pt-4 text-sm font-semibold text-flame-text">{ta.footer.email}</p>
+            <a href={`mailto:${contact.email}`} className="mt-auto break-all border-t border-line pt-4 text-sm font-semibold text-flame-text">
+              {contact.email}
+            </a>
           </li>
         ))}
       </ul>
@@ -59,14 +61,14 @@ export function ContactContent() {
         <dl className="flex flex-col gap-6 rounded-[0_22px_0_22px] bg-charcoal bg-[radial-gradient(100%_100%_at_100%_0%,rgb(249_115_22/0.3)_0%,rgb(225_29_46/0.16)_40%,rgb(31_41_55/0)_72%)] p-8 text-white sm:p-10">
           <FlameStripe className="h-1 w-20" />
           {[
-            [ta.contactPage.address, ta.footer.address],
-            [ta.contactPage.phone, ta.footer.phone],
-            [ta.contactPage.email, ta.footer.email],
-            [ta.contactPage.hours, ta.contactPage.hoursValue],
-          ].map(([label, value]) => (
+            { label: ta.contactPage.phone, value: contact.phone, href: contact.phoneHref },
+            { label: ta.contactPage.email, value: contact.email, href: `mailto:${contact.email}` },
+          ].map(({ label, value, href }) => (
             <div key={label} className="flex flex-col gap-1 border-b border-white/12 pb-5 last:border-b-0 last:pb-0">
               <dt className="text-xs font-bold tracking-[2px] text-golden">{label}</dt>
-              <dd className="font-serif text-xl">{value}</dd>
+              <dd className="break-all font-serif text-xl">
+                <a href={href} className="text-white hover:text-white">{value}</a>
+              </dd>
             </div>
           ))}
         </dl>
@@ -78,6 +80,8 @@ export function ContactContent() {
               <li key={s.id}>
                 <a
                   href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex min-h-14 items-center gap-3 border border-line-strong bg-page px-4 text-sm font-semibold transition-colors hover:border-ink"
                 >
                   <SocialIcon id={s.id} variant="dark" context="footer" />

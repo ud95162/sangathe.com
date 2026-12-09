@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { ViewCounter } from "@/components/article/ViewCounter";
 import { CopyLinkButton } from "@/components/ui/CopyLinkButton";
 import { ShareButtons } from "@/components/ui/ShareButtons";
 import { ta } from "@/lib/i18n/ta";
@@ -24,7 +25,7 @@ export function ArticleHeader({ article }: { article: ArticlePageData }) {
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="relative size-12 shrink-0 overflow-hidden rounded-full bg-line">
-            {author?.avatar && <Image src={author.avatar.src} alt="" fill sizes="48px" className="object-cover" />}
+            {author?.avatar && <Image src={author.avatar.src} alt="" width={48} height={48} className="size-full object-cover" />}
           </span>
           <div className="flex flex-col gap-0.5">
             {author && (
@@ -32,7 +33,9 @@ export function ArticleHeader({ article }: { article: ArticlePageData }) {
                 {author.name}
               </Link>
             )}
-            <span className="text-[13px] text-muted">{meta.join(" · ")}</span>
+            <span className="text-[13px] text-muted">
+              {meta.join(" · ")} · <ViewCounter category={article.categorySlug} slug={article.slug} initial={article.views} />
+            </span>
           </div>
         </div>
         <div className="flex items-center gap-2">

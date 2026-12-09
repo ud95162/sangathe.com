@@ -74,7 +74,7 @@ function UpNext({ videos }: { videos: VideoItem[] }) {
           className="flex items-start gap-4 border-b border-white/14 py-4 text-white hover:text-white"
         >
           <span className="relative flex aspect-video w-[152px] shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br from-slate to-charcoal">
-            <Thumb photo={v.image} sizes="152px" />
+            <Thumb photo={v.image} box={[152, 86]} />
             <span className="relative flex size-9 items-center justify-center rounded-full glass">
               <PlayIcon size={14} />
             </span>

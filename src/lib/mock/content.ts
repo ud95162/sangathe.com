@@ -51,7 +51,7 @@ export const categories = {
   topNews: cat("top-news", "பிரதான செய்திகள்", "flame", "நாளின் முக்கியமான மற்றும் பிரதான செய்திகள்"),
   local: cat("local", "உள்ளூர் செய்திகள்", "leaf", "உங்கள் ஊர் மற்றும் மாவட்டச் செய்திகள்"),
   india: cat("india", "இந்திய செய்திகள்", "sunset", "இந்தியா மற்றும் தமிழ்நாட்டிலிருந்து செய்திகள்"),
-  articles: cat("articles", "கட்டுரை", "golden", "ஆழமான கட்டுரைகள், கருத்துகள் மற்றும் பகுப்பாய்வுகள்"),
+  articles: cat("articles", "கட்டுரைகள்", "golden", "ஆழமான கட்டுரைகள், கருத்துகள் மற்றும் பகுப்பாய்வுகள்"),
   advertisements: cat("advertisements", "விளம்பரம்", "sunset", "வணிக மற்றும் அறிவித்தல் விளம்பரங்கள்"),
   greetings: cat("greetings", "வாழ்த்துக்கள்", "golden", "பிறந்தநாள், திருமணம் மற்றும் சிறப்பு நாள் வாழ்த்துக்கள்"),
   obituaries: cat("obituaries", "மரண அறிவித்தல்", "charcoal", "மரண அறிவித்தல்கள் மற்றும் நினைவஞ்சலிகள்"),
@@ -142,8 +142,8 @@ const reportersByCategory: Record<string, Author> = {
 };
 
 /**
- * Built per call so publish times are always relative to now (the demo never shows stale
- * "25 minutes ago" labels). The real data layer replaces this with database queries.
+ * Publish times are fixed per build (see ./time.ts), so the homepage, listings and article pages
+ * always agree. The real data layer replaces this with database queries.
  */
 export function buildMockContent() {
   let seq = 0;

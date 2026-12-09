@@ -21,7 +21,7 @@ export function LatestNewsList({ items }: { items: Story[] }) {
               aria-hidden="true"
               className="relative h-14 w-[84px] shrink-0 overflow-hidden bg-line"
             >
-              <Thumb photo={s.image} sizes="84px" />
+              <Thumb photo={s.image} box={[84, 56]} />
             </Link>
             <div className="flex min-w-0 flex-col gap-1">
               <Link href={s.href} className="text-[15px] font-semibold leading-[1.5]">
